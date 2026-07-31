@@ -3,14 +3,23 @@
   --h1-color: #ffe5ae;
 }
 
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
 body {
   margin: 0px 100px 100px;
   background-color: var(--body-color);
   box-sizing: border-box;
+  overflow-x: hidden;
 }
 /* ----------------------------------------------------- */
 header {
-  position: sticky;
+  width: 100%;
+  box-sizing: border-box;
+  top: 0;
+  left: 0;
+  position: fixed;
   top: 0;
   z-index: 1000;
   display: flex;
@@ -19,21 +28,28 @@ header {
 
   background-color: rgb(16, 25, 33);
   color: var(--h1-color);
-  padding: 10px 20px;
 
   box-shadow: 0px 9px 20px 0px rgb(0 0 0);
+}
+.logo {
+  padding: 15px;
 }
 nav {
   display: flex;
   align-items: center;
-  justify-content: space-around;
 }
 nav a {
   color: var(--h1-color);
   text-decoration: none;
 
-  padding: 5px;
-  margin: 5px;
+  padding: 15px;
+}
+.header-links:hover {
+  background-color: var(--h1-color);
+  color: #101921;
+}
+.header-links {
+  padding: 15px;
 }
 .btn-menu {
   display: none;
@@ -95,6 +111,7 @@ h1 {
 }
 h2 {
   display: inline-block;
+  font-size: 34px;
 
   color: var(--h1-color);
 }
@@ -132,14 +149,30 @@ h2::after {
   position: relative;
   z-index: 1;
 }
+.btn-hero a:hover {
+  background-color: #101921;
+  color: #ffe5ae;
+  border: solid 1px;
+  border-color: #ffe5ae;
+}
 .btn-CV {
   padding: 14px;
 
-  color: black;
+  color: var(--h1-color);
   box-shadow: -1px -1px 0 rgb(16, 25, 33);
-  background-color: var(--h1-color);
-
+  background-color: var(--body-color);
+  border: solid 1px;
+  border-color: #ffe5ae;
   text-decoration: none;
+
+  transition: transform 0.3s ease;
+}
+.btn-CV:hover {
+  color: var(--h1-color);
+  box-shadow: -1px -1px 0 rgb(16, 25, 33);
+  background-color: var(--body-color);
+
+  transform: scale(1.1);
 }
 .btn-github {
   padding: 14px;
@@ -242,6 +275,16 @@ h3 {
   justify-content: space-between;
   align-items: center;
 }
+.header-card-tecnologias {
+  display: flex;
+  gap: 20px;
+}
+.header-card-tecnologias a {
+  transition: transform 0.3s ease;
+}
+.header-card-tecnologias a:hover {
+  transform: scale(1.5);
+}
 .p-img {
   display: flex;
 }
@@ -284,11 +327,10 @@ h3 {
 }
 .icons-tecnologias {
   display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
+  gap: 5px;
+  align-content: space-between;
 
   flex-wrap: wrap;
-  gap: 10px;
 }
 .p-icon {
   display: flex;
@@ -299,6 +341,11 @@ h3 {
 }
 .svg-icon {
   fill: var(--h1-color);
+}
+.orden-responsiv {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
 }
 .tec-vermas {
   display: flex;
@@ -437,12 +484,18 @@ footer {
   .tsparticles {
     z-index: 0;
   }
+  h1 {
+    font-size: 70px;
+    /* font-weight: lighter; */
+    margin-bottom: 110px;
+  }
   .hero-text {
     position: relative;
     z-index: 2;
   }
   .btn-hero {
     margin-top: 40px;
+    margin-bottom: 30px;
     align-items: stretch;
     justify-content: center;
   }
@@ -453,17 +506,21 @@ footer {
   }
   .llave-delante {
     margin-top: 25px;
+    margin-right: -10px;
     z-index: 2;
+
     rotate: 90deg;
     text-shadow: -6px -2px 50px rgb(16, 25, 33);
     animation: llavesFlotan 4s ease-in-out infinite;
   }
   .llave-atras {
-    margin-top: -220px;
+    margin-top: -240px;
+    margin-right: -20px;
   }
 
   .mi-foto {
     top: -75px;
+    margin-right: 20px;
   }
   .btn-github {
     display: flex;
@@ -475,6 +532,12 @@ footer {
   }
   .card {
     overflow: hidden;
+  }
+  .header-card-tecnologias {
+    display: flex;
+    gap: 7px;
+
+    transition: transform 0.9s ease;
   }
   .p-cards {
     margin: 0px;
@@ -522,7 +585,12 @@ footer {
     margin-top: 20px;
   }
   .icons-tecnologias {
-    flex: nowrap;
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    align-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   /* sobre mi----------------------------------- */
